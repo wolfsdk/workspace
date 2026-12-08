@@ -48,16 +48,16 @@ docker compose logs workspace     # prints the address to sign in at
 
 Open the printed address, create a room, and drop a DOCX, XLSX, PPTX, or PDF file into it.
 
-> **Hosted sandbox vs. pinned container image:** The [live sandbox](https://sandbox.workspace.wolfsdk.com) and [WolfSuite Cloud](https://workspace.wolfsdk.com) run the latest Workspace build. The prebuilt `ghcr.io/wolfsdk/workspace:0.1.0-2` image in [`compose.yaml`](compose.yaml) pins Wolf engine `0.2.25` and predates some newer UI and source-build features below. Use `docker compose up -d --build` to build the container from your checkout.
+> **Hosted sandbox vs. pinned container image:** The [live sandbox](https://sandbox.workspace.wolfsdk.com) and [WolfSuite Cloud](https://workspace.wolfsdk.com) run the latest Workspace build. The prebuilt `ghcr.io/wolfsdk/workspace:0.1.0-3` image in [`compose.yaml`](compose.yaml) pins Wolf engine `0.2.38` and ships the open-source workspace on `main`, while newer UI updates roll out to the hosted sandbox first. Use `docker compose up -d --build` to build the container from your checkout.
 
 ### How the container works
 
-The container image (`ghcr.io/wolfsdk/workspace:0.1.0-2`) is built for `linux/amd64` and `linux/arm64` and contains only this repository's open-source code. On first start, the container:
+The container image (`ghcr.io/wolfsdk/workspace:0.1.0-3`) is built for `linux/amd64` and `linux/arm64` and contains only this repository's open-source code. On first start, the container:
 
-- Installs the pinned Wolf engine (`0.2.25`) from `https://wolfsdk.com/install` into the `workspace-data` volume under the Wolf Community Self-Host licence (`bin/wolf-licenses/0.2.25/LICENSE-WOLF-COMMUNITY-SELFHOST.txt` in the volume). Subsequent starts reuse it, or you can mount your own `wolf` binary and point `WOLF_ENGINE` at it.
+- Installs the pinned Wolf engine (`0.2.38`) from `https://wolfsdk.com/install` into the `workspace-data` volume under the Wolf Community Self-Host licence (`bin/wolf-licenses/0.2.38/LICENSE-WOLF-COMMUNITY-SELFHOST.txt` in the volume). Subsequent starts reuse it, or you can mount your own `wolf` binary and point `WOLF_ENGINE` at it.
 - Creates one initial user, `Owner`, and prints that user's sign-in URL to the logs.
 
-On Apple Silicon Macs, Docker pulls the `linux/arm64` image and installs the arm64 Linux engine build, so neither the server nor the engine requires Rosetta or x86-64 emulation. (If an existing `workspace-data` volume was populated by `0.1.0-1` with an x86-64 binary on an arm64 host, `0.1.0-2` automatically replaces it with the arm64 build on first start.)
+On Apple Silicon Macs, Docker pulls the `linux/arm64` image and installs the arm64 Linux engine build, so neither the server nor the engine requires Rosetta or x86-64 emulation. (If an existing `workspace-data` volume was populated by `0.1.0-1` with an x86-64 binary on an arm64 host, `0.1.0-2` and later automatically replace it with the arm64 build on first start.)
 
 When the server exits or fails three consecutive health probes (10 s apart), the container exits and Docker restarts it. Rooms, document blobs, the installed engine, and the actor table (`actors.json`, mapping bearer tokens to actors) are persisted in `workspace-data`. Browsers fetch the engine's WebAssembly module (`wolf_web.wasm`) from `https://wolfsdk.com/download/wolf`, so browser clients need network access to that host.
 
@@ -74,7 +74,7 @@ ssh -N -L 8787:127.0.0.1:8787 user@your-server
 
 Open the same `.xlsx` as two workspace members and choose **Live cells** to see each other's selections. On an approved workbook, enter a value or formula and press Enter to save it. Two people can save changes to different cells from the same workbook revision. If they edit the same cell, the second person keeps their draft and chooses which value to use. Formulas are saved as whole expressions.
 
-**Uploaded workbooks are read-only in Live cells by default.** Wolf `0.2.25` does not report sheet protection or every special formula type. An operator can review a workbook for unprotected, ordinary scalar cells and formulas, then start `serve` with `--live-cells-attest <sha256>` for those exact bytes. Do not approve a workbook based just on its name or who uploaded it. See the [two-browser Excel check](CONTRIBUTING.md#two-browser-excel-check) for a reviewed sample. The pinned `0.1.0-2` container image predates this feature.
+**Uploaded workbooks are read-only in Live cells by default.** The pinned engine does not report sheet protection or every special formula type. An operator can review a workbook for unprotected, ordinary scalar cells and formulas, then start `serve` with `--live-cells-attest <sha256>` for those exact bytes. Do not approve a workbook based just on its name or who uploaded it. See the [two-browser Excel check](CONTRIBUTING.md#two-browser-excel-check) for a reviewed sample.
 
 Use numbers, text, booleans, blank cells, or arithmetic formulas such as `=B3*2`. For new formulas, use numbers and same-sheet cell references; functions, ranges, and cross-sheet references are outside this first editing mode. After a server restart or an edit made outside Live cells, the current workbook may need operator review again.
 
