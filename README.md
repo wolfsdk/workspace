@@ -208,10 +208,10 @@ The smoke script and the playground dev server read `vendor/wolf_web.wasm`; unit
 
 ## WolfSuite & WolfSDK ecosystem
 
-- [WolfSuite & WolfSDK](https://wolfsdk.com) — hosted WolfSuite Cloud, `wolf` CLI installer, and platform documentation
-- [`SynthGL/wolfxl-oss`](https://github.com/SynthGL/wolfxl-oss) — MIT-licensed Python/Rust Excel library (`openpyxl` alternative)
-- [`wolfiesch/wolfppt-oss`](https://github.com/wolfiesch/wolfppt-oss) — MIT-licensed Python/Rust PowerPoint library (`python-pptx` alternative)
-- [`wolfiesch/wolfdocx-oss`](https://github.com/wolfiesch/wolfdocx-oss) — MIT-licensed pure-Python Word library (`python-docx` alternative)
+- [WolfSuite & WolfSDK](https://wolfsdk.com): hosted WolfSuite Cloud, `wolf` CLI installer, and platform documentation
+- [`SynthGL/wolfxl-oss`](https://github.com/SynthGL/wolfxl-oss): MIT-licensed Python/Rust Excel library (`openpyxl` alternative)
+- [`wolfiesch/wolfppt-oss`](https://github.com/wolfiesch/wolfppt-oss): MIT-licensed Python/Rust PowerPoint library (`python-pptx` alternative)
+- [`wolfiesch/wolfdocx-oss`](https://github.com/wolfiesch/wolfdocx-oss): MIT-licensed pure-Python Word library (`python-docx` alternative)
 
 ## Support and security
 

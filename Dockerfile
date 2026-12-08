@@ -29,7 +29,7 @@ RUN bun install --frozen-lockfile \
 
 USER bun
 ENV NODE_ENV=production \
-    WOLF_VERSION=0.2.25 \
+    WOLF_VERSION=0.2.38 \
     WOLF_INSTALL_URL=https://wolfsdk.com/install
 
 VOLUME ["/data"]

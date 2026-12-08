@@ -20,7 +20,7 @@ jobs:
       - run: bun run --cwd apps/workspace build
       - name: Exercise a DOCX with the released engine
         env:
-          WOLF_VERSION: '0.2.25'
+          WOLF_VERSION: '0.2.38'
           WOLF_INSTALL_TERMS: community-selfhost
         run: |
           export WOLF_INSTALL_DIR="$RUNNER_TEMP/wolf-bin"

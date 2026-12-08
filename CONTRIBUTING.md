@@ -7,7 +7,7 @@ Use this guide to run the room server and editor on your own laptop, try a docum
 - [Bun](https://bun.sh) 1.4 or later. CI pins 1.4.4.
 - [Node](https://nodejs.org) 22.12 or later in the 22.x line, or a supported newer LTS, for Vite.
 - `git`, `curl` and `jq`.
-- Install the released `wolf` 0.2.25 executable for your platform from [the release channel](https://wolfsdk.com/install). The room server starts it as `wolf reactor-serve`. Point `WOLF` at your installation:
+- Install the released `wolf` 0.2.38 executable for your platform from [the release channel](https://wolfsdk.com/install). The room server starts it as `wolf reactor-serve`. Point `WOLF` at your installation:
 
   ```sh
   export WOLF=~/.local/bin/wolf
