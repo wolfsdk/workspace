@@ -20,7 +20,7 @@
 # environment and never prints it. The assistant keeps its turns in the data volume, beside the rooms.
 services:
   workspace:
-    image: ghcr.io/wolfsdk/workspace:0.1.0-2
+    image: ghcr.io/wolfsdk/workspace:0.1.0-3
     build:
       context: .
       dockerfile: Dockerfile
