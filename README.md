@@ -206,9 +206,16 @@ The smoke script and the playground dev server read `vendor/wolf_web.wasm`; unit
 
 `fixtures/` holds small sample files per format for the smoke script. Tests that need recorded engine replies store them beside the test.
 
+## WolfSuite & WolfSDK ecosystem
+
+- [WolfSuite & WolfSDK](https://wolfsdk.com) — hosted WolfSuite Cloud, `wolf` CLI installer, and platform documentation
+- [`SynthGL/wolfxl-oss`](https://github.com/SynthGL/wolfxl-oss) — MIT-licensed Python/Rust Excel library (`openpyxl` alternative)
+- [`wolfiesch/wolfppt-oss`](https://github.com/wolfiesch/wolfppt-oss) — MIT-licensed Python/Rust PowerPoint library (`python-pptx` alternative)
+- [`wolfiesch/wolfdocx-oss`](https://github.com/wolfiesch/wolfdocx-oss) — MIT-licensed pure-Python Word library (`python-docx` alternative)
+
 ## Support and security
 
 - **Documentation**: [WolfSuite Docs](https://wolfsdk.com/docs) · [MCP Setup Guide](https://wolfsdk.com/mcp) · [Self-Hosting Guide](https://wolfsdk.com/workspace/self-hosted)
 - **Bugs and feature requests**: [GitHub Issues](https://github.com/wolfsdk/workspace/issues)
 - **Commercial licensing and support**: `wolfgang@synthgl.com`
-- **Security vulnerabilities**: Please report security issues privately to `security@wolfie.gg` instead of opening a public issue.
+- **Security vulnerabilities**: Please report security issues privately via [GitHub Private Vulnerability Reporting](https://github.com/wolfsdk/workspace/security/advisories/new) or `security@wolfie.gg` instead of opening a public issue. See [SECURITY.md](SECURITY.md) for scope and response targets.
